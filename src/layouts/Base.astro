@@ -22,7 +22,7 @@ const og = Astro.site ? new URL(url(image), Astro.site).href : url(image);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#181b29" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="color-scheme" content="light dark" />
     {canonical && <link rel="canonical" href={canonical} />}
     {alt.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
@@ -64,7 +64,7 @@ const og = Astro.site ? new URL(url(image), Astro.site).href : url(image);
         const ds = tbtn?.dataset ?? {};
         tbtn?.setAttribute('aria-label', dark ? ds.toLight! : ds.toDark!);
         tbtn?.setAttribute('title', dark ? ds.lightTitle! : ds.darkTitle!);
-        meta?.setAttribute('content', dark ? '#0d0f18' : '#f4eee1');
+        meta?.setAttribute('content', dark ? '#100F0D' : '#FFFFFF');
       };
       paint();
       tbtn?.addEventListener('click', () => {

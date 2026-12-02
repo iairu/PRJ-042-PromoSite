@@ -15,10 +15,9 @@ const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 100, y: rnd() * 62,
 <section class="hero" data-singing="false" id="hero">
   <div class="sky" aria-hidden="true">
     <svg class="stars" width="100%" height="100%" preserveAspectRatio="none">
-      {stars.map((st) => <circle cx={st.x + '%'} cy={st.y + '%'} r={st.r} fill="#f1e8d4" opacity={st.o} style={`animation-delay:-${st.d}s`} />)}
+      {stars.map((st) => <rect x={st.x + '%'} y={st.y + '%'} width={st.r * 2} height={st.r * 2} style={`animation-delay:-${st.d}s`} />)}
     </svg>
-    <div class="moon"></div>
-    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 130 C160 70 300 150 470 110 S800 40 980 110 1250 160 1440 90 V220 H0Z" fill="#10121c" opacity=".55"/><path d="M0 170 C220 120 380 190 600 150 S1000 100 1200 160 1380 170 1440 150 V220 H0Z" fill="#0b0d15"/></svg>
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 130 C160 70 300 150 470 110 S800 40 980 110 1250 160 1440 90 V220 H0Z"/><path d="M0 170 C220 120 380 190 600 150 S1000 100 1200 160 1380 170 1440 150 V220 H0Z"/></svg>
   </div>
 
   <div class="wrap content">
@@ -40,8 +39,8 @@ const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 100, y: rnd() * 62,
     <div class="branch-wrap">
       <Bird class="perch" eye wave />
       <svg class="branch" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-10 52 C200 36 420 58 640 46 S1000 28 1210 40 L1210 74 C1000 66 820 84 620 80 S200 86 -10 76Z" fill="#05060b"/>
-        <path d="M880 44 C920 20 960 10 1010 4 M300 62 C270 86 250 100 214 116 M1040 50 C1070 66 1100 70 1140 92" stroke="#05060b" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M-10 52 C200 36 420 58 640 46 S1000 28 1210 40 L1210 74 C1000 66 820 84 620 80 S200 86 -10 76Z" />
+        <path d="M880 44 C920 20 960 10 1010 4 M300 62 C270 86 250 100 214 116 M1040 50 C1070 66 1100 70 1140 92" stroke-width="7" stroke-linecap="square" fill="none"/>
       </svg>
     </div>
   </div>
@@ -81,29 +80,25 @@ const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 100, y: rnd() * 62,
 </script>
 
 <style>
-  .hero { position: relative; min-height: max(100svh, calc(700px + var(--bnr))); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: #f1e8d4; isolation: isolate;
-    background: linear-gradient(180deg, #080a13 0%, #131730 38%, #2c2a48 62%, #6a4141 82%, #b8703f 100%); }
+  /* brand: white (light) or Night (dark) sky, Forest hills as the habitat, the bird in Night or Bronze */
+  .hero { position: relative; min-height: max(100svh, calc(700px + var(--bnr))); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: var(--ink); isolation: isolate; background: var(--paper); }
   .sky { position: absolute; inset: 0; z-index: -1; }
-  .stars { position: absolute; inset: 0; }
-  .stars circle { animation: tw 5s ease-in-out infinite; }
-  @keyframes tw { 50% { opacity: .15; } }
-  .moon { position: absolute; top: 14%; right: 11%; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffaf0, #e9dcc0 60%, #cdbd9d); box-shadow: 0 0 80px 20px rgb(255 240 210 / .18), 0 0 220px 80px rgb(255 240 210 / .08); }
-  .moon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 30%, rgb(120 100 70 / .22) 0 9%, transparent 10%), radial-gradient(circle at 30% 64%, rgb(120 100 70 / .18) 0 12%, transparent 13%), radial-gradient(circle at 70% 70%, rgb(120 100 70 / .14) 0 7%, transparent 8%); }
+  .stars { position: absolute; inset: 0; display: none; }
+  :global(:root[data-theme='dark']) .stars { display: block; }
+  .stars rect { fill: #FFFFFF; animation: tw 5s steps(2) infinite; }
+  @keyframes tw { 50% { opacity: 0; } }
   .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; }
+  .hills path:first-child { fill: var(--forest); }
+  .hills path:last-child { fill: var(--forest); }
   .content { padding-top: calc(clamp(6.5rem, 14vh, 9rem) + var(--bnr)); position: relative; z-index: 2; }
   .copy { max-width: 40rem; }
-  h1 { font-size: clamp(2.6rem, 1.2rem + 4.2vw, 5rem); }
-  .copy h1 { color: #fbf3df; text-shadow: 0 2px 30px rgb(0 0 0 / .4); margin-bottom: .3em; }
-  .copy h1 em { color: #f3b878; font-weight: 400; }
-  .eyebrow { color: #e0c79a; } .eyebrow .latin { text-transform: none; letter-spacing: .02em; font-size: 1.05rem; }
-  .lead { color: #dcd2bc; max-width: 36rem; }
-  .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin: 2rem 0 1.4rem; }
-  .cta .ghost { --fg: #f1e8d4; --bd: rgb(241 232 212 / .35); backdrop-filter: blur(6px); }
-  .cta .ghost:hover { --bd: #f1e8d4; }
+  h1 { font-size: clamp(2.8rem, 1.2rem + 4.4vw, 5.2rem); }
+  .copy h1 { margin-bottom: .3em; }
+  .eyebrow .latin { text-transform: none; letter-spacing: .01em; font-size: 1.1rem; font-weight: 400; }
+  .lead { max-width: 36rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.2rem 0 1.4rem; }
   .sing { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; min-width: 12.5rem; }
-  .sing[aria-pressed='true'] { transform: scale(.97); box-shadow: 0 0 0 6px rgb(232 165 89 / .3), 0 0 40px rgb(232 165 89 / .5); }
-  .fine { font: 400 .8rem/1.7 var(--font-mono); color: #c8bda4; max-width: 44rem; }
-  .fine .pill { margin-right: .6em; color: #f1c27a; }
+  .sing[aria-pressed='true'] { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--sh); }
   .scene { position: relative; z-index: 1; width: 100%; margin-top: 1rem; }
   @media (min-width: 960px) and (min-height: 640px) {
     .scene { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
@@ -112,33 +107,17 @@ const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 100, y: rnd() * 62,
     .hero { justify-content: flex-start; }
   }
   .branch-wrap { position: relative; width: min(100%, 1500px); margin-inline: auto; padding-top: clamp(2rem, 8vh, 6rem); }
-  .branch-wrap :global(.perch) { position: relative; z-index: 2; color: #04050a; width: min(78%, 960px); margin-left: auto; margin-right: 8%; filter: drop-shadow(0 0 1px rgb(241 190 120 / .55)); margin-bottom: -3.4%; }
+  .branch-wrap :global(.perch) { position: relative; z-index: 2; color: var(--night); width: min(78%, 960px); margin-left: auto; margin-right: 8%; margin-bottom: -3.4%; }
+  :global(:root[data-theme='dark']) .branch-wrap :global(.perch) { color: var(--bronze); }
   .branch { width: 100%; height: clamp(54px, 9vw, 130px); margin-top: calc(-1 * clamp(0px, 1vw, 12px)); }
+  .branch path { fill: var(--night); }
+  .branch path:last-child { fill: none; stroke: var(--night); }
+  :global(:root[data-theme='dark']) .branch path { fill: var(--bronze); }
+  :global(:root[data-theme='dark']) .branch path:last-child { fill: none; stroke: var(--bronze); }
   @media (max-width: 760px) {
     .branch-wrap :global(.perch) { width: 118%; margin-left: -10%; margin-right: 0; }
-    .moon { top: calc(78px + var(--bnr)); right: 16px; width: 52px; }
     .content { padding-top: calc(8.2rem + var(--bnr)); }
     .hills { height: 22%; }
   }
-  @media (prefers-reduced-motion: reduce) { .stars circle { animation: none; } }
-
-  /* light theme: a dawn instead of a night */
-  :global(:root[data-theme='light']) .hero { color: #2b2118;
-    background: linear-gradient(180deg, #cddde6 0%, #efe6cf 42%, #f6d3a0 72%, #eda86f 100%); }
-  :global(:root[data-theme='light']) .stars { display: none; }
-  :global(:root[data-theme='light']) .moon { background: radial-gradient(circle at 40% 38%, #fffbe3, #ffe29a 55%, #ffc25e); box-shadow: 0 0 90px 30px rgb(255 205 110 / .55), 0 0 240px 90px rgb(255 205 110 / .25); }
-  :global(:root[data-theme='light']) .moon::after { display: none; }
-  :global(:root[data-theme='light']) .hills path:first-child { fill: #b98e5f; opacity: .45; }
-  :global(:root[data-theme='light']) .hills path:last-child { fill: #6f5336; }
-  :global(:root[data-theme='light']) .copy h1 { color: #2b2118; text-shadow: none; }
-  :global(:root[data-theme='light']) .copy h1 em { color: #a0481f; }
-  :global(:root[data-theme='light']) .eyebrow { color: #6e5640; }
-  :global(:root[data-theme='light']) .lead { color: #4f4132; }
-  :global(:root[data-theme='light']) .cta .ghost { --fg: #2b2118; --bd: rgb(43 33 24 / .35); backdrop-filter: none; }
-  :global(:root[data-theme='light']) .cta .ghost:hover { --bd: #2b2118; }
-  :global(:root[data-theme='light']) .fine { color: #5b4c3c; }
-  :global(:root[data-theme='light']) .fine .pill { color: #8a5a10; }
-  :global(:root[data-theme='light']) .branch-wrap :global(.perch) { color: #21170e; filter: none; }
-  :global(:root[data-theme='light']) .branch path { fill: #2d2015; }
-  :global(:root[data-theme='light']) .branch path:last-child { stroke: #2d2015; }
+  @media (prefers-reduced-motion: reduce) { .stars rect { animation: none; } }
 </style>

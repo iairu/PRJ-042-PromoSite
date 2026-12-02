@@ -43,9 +43,9 @@ const { height = 'clamp(300px, 46vw, 520px)' } = Astro.props;
     const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000);
     camera.position.set(-330, 150, 420);
 
-    scene.add(new THREE.HemisphereLight(0xfff1dc, 0x3a2c22, 1.25));
-    const key = new THREE.DirectionalLight(0xffe2b8, 2.4); key.position.set(200, 320, 260); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x8fa4ff, 1.1); rim.position.set(-260, 120, -240); scene.add(rim);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x100f0d, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(200, 320, 260); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-260, 120, -240); scene.add(rim);
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -67,13 +67,13 @@ const { height = 'clamp(300px, 46vw, 520px)' } = Astro.props;
     const c = new THREE.Vector3(); body.boundingBox!.getCenter(c);
     const group = new THREE.Group();
 
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0xc9a074, roughness: 0.62, metalness: 0.0 });
-    const btnMat = new THREE.MeshStandardMaterial({ color: 0x8a5a32, roughness: 0.5 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x986b39, roughness: 0.62, metalness: 0.0 });
+    const btnMat = new THREE.MeshStandardMaterial({ color: 0x100f0d, roughness: 0.5 });
     // blueprint: the shell is a plain see-through blue fill (no edges, no depth writes) so the
     // electronics drawn first stay visible through it from every angle
-    const bpMat = new THREE.MeshBasicMaterial({ color: 0x6fa8ec, transparent: true, opacity: 0.22, depthWrite: false });
-    const innerMat = new THREE.MeshBasicMaterial({ color: 0xffb066, transparent: true, opacity: 0.35 });
-    const innerEdgeMat = new THREE.LineBasicMaterial({ color: 0xffd2a3 });
+    const bpMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false });
+    const innerMat = new THREE.MeshBasicMaterial({ color: 0x986b39, transparent: true, opacity: 0.6 });
+    const innerEdgeMat = new THREE.LineBasicMaterial({ color: 0xffffff });
 
     const bodyMesh = new THREE.Mesh(body, woodMat);
     const btnMesh = new THREE.Mesh(btn, btnMat);
@@ -84,14 +84,6 @@ const { height = 'clamp(300px, 46vw, 520px)' } = Astro.props;
     group.add(innerMesh, innerEdges, bodyMesh, btnMesh);
     group.position.sub(c);
     scene.add(group);
-
-    // soft contact shadow
-    const sh = document.createElement('canvas'); sh.width = sh.height = 128;
-    const sx = sh.getContext('2d')!; const gr = sx.createRadialGradient(64, 64, 4, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(420, 150), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
-    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -(body.boundingBox!.max.y - body.boundingBox!.min.y) / 2 - 6;
-    scene.add(shadow);
 
     let visible = false, raf = 0;
     const resize = () => {
@@ -131,18 +123,18 @@ const { height = 'clamp(300px, 46vw, 520px)' } = Astro.props;
 </script>
 
 <style>
-  .viewer { position: relative; height: var(--h); border-radius: 18px; overflow: hidden; border: 1px solid var(--rule);
-    background: radial-gradient(80% 90% at 50% 40%, #fbf5e6, #e4d6b8 70%, #cdbb97); transition: background .5s; touch-action: pan-y; }
-  :global(:root[data-theme='dark']) .viewer { background: radial-gradient(80% 90% at 50% 40%, #3a3550, #1d2033 70%, #121420); }
-  .viewer.blueprint { background: #12315a; background-image: linear-gradient(rgb(160 200 255 / .12) 1px, transparent 1px), linear-gradient(90deg, rgb(160 200 255 / .12) 1px, transparent 1px); background-size: 28px 28px; }
+  .viewer { position: relative; height: var(--h); overflow: hidden; border: 1px solid var(--ink); background: var(--paper); touch-action: pan-y; box-shadow: var(--shadow); }
+  .viewer.blueprint { background: var(--night); }
   canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
   canvas:active { cursor: grabbing; }
-  .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 400 .85rem var(--font-mono); color: #6b5a44; background: inherit; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 400 .85rem var(--font-mono); background: inherit; }
   .loading[hidden] { display: none; }
-  .ctl { position: absolute; left: 14px; top: 14px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgb(24 27 41 / .78); backdrop-filter: blur(8px); }
-  .ctl button { font: 500 .72rem var(--font-mono); letter-spacing: .05em; color: #d9d0bb; background: none; border: 0; padding: .55em .95em; border-radius: 999px; cursor: pointer; min-height: 34px; }
-  .ctl button.on { background: #f1e8d4; color: #1b1209; }
-  .tip { position: absolute; right: 14px; bottom: 10px; margin: 0; font: 400 .72rem var(--font-mono); color: #6b5a44; opacity: .85; pointer-events: none; }
-  .blueprint .tip, .blueprint .loading { color: #a9d0ff; }
-  :global(:root[data-theme='dark']) .tip { color: #b7ad98; }
+  .ctl { position: absolute; left: 14px; top: 14px; display: flex; border: 1px solid var(--ink); background: var(--paper); }
+  .ctl button { font: 600 .74rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: none; border: 0; padding: .6em 1em; cursor: pointer; min-height: 36px; }
+  .ctl button + button { border-left: 1px solid var(--ink); }
+  .ctl button.on { background: var(--bronze); color: #FFFFFF; }
+  .blueprint .ctl { background: var(--night); border-color: #FFFFFF; }
+  .blueprint .ctl button { color: #FFFFFF; } .blueprint .ctl button + button { border-color: #FFFFFF; }
+  .tip { position: absolute; right: 14px; bottom: 10px; margin: 0; font: 400 .74rem var(--font-mono); pointer-events: none; }
+  .blueprint .tip, .blueprint .loading { color: #FFFFFF; }
 </style>
