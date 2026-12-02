@@ -20,7 +20,7 @@ const en = content('en');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nightjar Gift</title>
     <meta name="description" content={en.site.description} />
-    <meta name="theme-color" content="#181b29" />
+    <meta name="theme-color" content="#100F0D" />
     {!index && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(targets[l])} />)}
@@ -39,12 +39,12 @@ const en = content('en');
       })();
     </script>
     <style>
-      html { background: #0d0f18; color: #f1e8d4; font: 400 1.1rem/1.6 Georgia, 'Times New Roman', serif; }
+      html { background: #100F0D; color: #FFFFFF; font: 400 1.1rem/1.6 Georgia, 'Times New Roman', serif; }
       body { margin: 0; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 2rem; }
-      img { border-radius: 12px; }
+      img { border-radius: 0; }
       h1 { font-size: 1.6rem; letter-spacing: .06em; margin: .8rem 0 1.6rem; font-weight: 600; }
-      a { display: inline-block; margin: .3rem; padding: .7rem 1.4rem; border: 1px solid #4a5273; border-radius: 999px; color: #f1e8d4; text-decoration: none; font: 500 .9rem ui-monospace, Menlo, monospace; }
-      a:hover, a:focus-visible { border-color: #f1e8d4; background: rgb(241 232 212 / .1); }
+      a { display: inline-block; margin: .3rem; padding: .7rem 1.4rem; border: 1px solid #986B39; border-radius: 0; color: #FFFFFF; text-decoration: none; font: 500 .9rem ui-monospace, Menlo, monospace; }
+      a:hover, a:focus-visible { border-color: #FFFFFF; background: #986B39; }
     </style>
   </head>
   <body>
